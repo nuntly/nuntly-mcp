@@ -1,4 +1,3 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type {
   CreateTemplateRequest,
   CreateTemplateVersionRequest,
@@ -6,8 +5,8 @@ import type {
   Nuntly,
   UpdateTemplateRequest,
 } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
 import {
   contentOutcomeOutput,
   idResponseOutput,
@@ -15,7 +14,7 @@ import {
   templateVersionResponseOutput,
 } from '../schemas.js';
 
-export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void {
+export function registerTemplatesTools(server: ToolServer, nuntly: Nuntly): void {
   // POST /templates
   server.registerTool(
     'create-template',

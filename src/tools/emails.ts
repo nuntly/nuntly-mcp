@@ -1,10 +1,9 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CreateBulkEmailsRequest, CreateEmailRequest, CursorPageParams, Nuntly } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult, inputMap } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, inputMap, type ToolServer } from '../helpers.js';
 import { emailContentItemOutput, emailStatusOutput, eventTypeOutput, tagInput } from '../schemas.js';
 
-export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
+export function registerEmailsTools(server: ToolServer, nuntly: Nuntly): void {
   // DELETE /emails/{id}
   server.registerTool(
     'cancel-email',

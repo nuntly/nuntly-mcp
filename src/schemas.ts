@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v4';
 
 export const agentMemoryOutput = () =>
   z
@@ -90,7 +90,7 @@ export const contactImportFormatOutput = () => z.enum(['csv']).or(z.string());
 export const contactImportInitiatorOutput = () =>
   z
     .object({
-      type: z.enum(['api_key', 'user']).or(z.string()),
+      type: z.enum(['api_key', 'user', 'connected_app']).or(z.string()),
       id: z.string().describe('The id of the API key or user. Kept after it is deleted.'),
     })
     .passthrough();

@@ -1,7 +1,6 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CreateWebhookRequest, CursorPageParams, Nuntly, UpdateWebhookRequest } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
 import {
   eventTypeOutput,
   webhookDisabledReasonOutput,
@@ -10,7 +9,7 @@ import {
   webhookStatusOutput,
 } from '../schemas.js';
 
-export function registerWebhooksTools(server: McpServer, nuntly: Nuntly): void {
+export function registerWebhooksTools(server: ToolServer, nuntly: Nuntly): void {
   // POST /webhooks
   server.registerTool(
     'create-webhook',

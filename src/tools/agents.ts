@@ -1,10 +1,9 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { AgentMemoryQuery, AgentMemoryRequest, Nuntly } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult, inputMap } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, inputMap, type ToolServer } from '../helpers.js';
 import { agentMemoryOutput } from '../schemas.js';
 
-export function registerAgentsTools(server: McpServer, nuntly: Nuntly): void {
+export function registerAgentsTools(server: ToolServer, nuntly: Nuntly): void {
   // GET /agents/{agentId}/memory
   server.registerTool(
     'retrieve-agent-memory',

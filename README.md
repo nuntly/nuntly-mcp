@@ -42,7 +42,7 @@ To connect Claude Code, Cursor, VS Code or another client, from a one-line promp
 
 ## Programmatic usage
 
-`createMcpServer` and `registerTools` use the `McpServer` type of `@modelcontextprotocol/sdk` v1, with zod 3, for the whole 2.x line. Moving to `@modelcontextprotocol/server` v2 and zod 4 is planned for 3.0. Running the stdio server (`npx -y @nuntly/sdk-mcp@2`) is not affected.
+The 2.x line builds its tool schemas with zod v4. `registerTools` accepts an `McpServer` from `@modelcontextprotocol/sdk` v1, as before, or from `@modelcontextprotocol/server` v2; `createMcpServer` returns a v1 `McpServer`. Running the stdio server (`npx -y @nuntly/sdk-mcp@2`) is not affected.
 
 `registerTools` takes your `Nuntly` client: your project needs a single copy of `@nuntly/sdk` that satisfies this package's dependency on it: the same version for a prerelease, this version or a later 2.x for a release. Check with `npm ls @nuntly/sdk` or your package manager's equivalent; `npm dedupe` merges duplicate copies.
 

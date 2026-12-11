@@ -1,7 +1,6 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CreateDomainRequest, CursorPageParams, Nuntly, UpdateDomainRequest } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
 import {
   domainReceivingStatusOutput,
   domainRecordsResponseOutput,
@@ -9,7 +8,7 @@ import {
   domainStatusOutput,
 } from '../schemas.js';
 
-export function registerDomainsTools(server: McpServer, nuntly: Nuntly): void {
+export function registerDomainsTools(server: ToolServer, nuntly: Nuntly): void {
   // POST /domains
   server.registerTool(
     'create-domain',

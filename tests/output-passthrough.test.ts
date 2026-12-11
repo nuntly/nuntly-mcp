@@ -77,7 +77,8 @@ describe('MCP output passthrough', () => {
 
     const outputs = tools.flatMap(t => objectsOf(t.outputSchema as JsonSchema));
     expect(outputs.length).toBeGreaterThan(tools.length);
-    for (const o of outputs) expect(o.additionalProperties).toBe(true);
+    // zod 4 writes an open object's extra properties as the empty schema, which accepts any value.
+    for (const o of outputs) expect(o.additionalProperties).toEqual({});
     expect(tools.find(t => t.name === 'send-email')!.outputSchema!.properties).toHaveProperty('status');
 
     // A tool with no arguments gets the MCP SDK's default empty input schema.

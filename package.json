@@ -53,14 +53,15 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@nuntly/sdk": "^2.1.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "zod": "^3.25.76"
+    "@nuntly/sdk": "^2.1.0",
+    "zod": "^4.6.7"
   },
   "overrides": {
     "zod": "$zod"
   },
   "devDependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
     "@types/node": "~24.10.9",
     "rimraf": "~6.1.2",
     "tsup": "^8.3.5",

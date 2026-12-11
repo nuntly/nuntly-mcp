@@ -1,10 +1,9 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CursorPageParams, Nuntly } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
 import { organizationResponseOutput } from '../schemas.js';
 
-export function registerOrganizationsTools(server: McpServer, nuntly: Nuntly): void {
+export function registerOrganizationsTools(server: ToolServer, nuntly: Nuntly): void {
   // GET /organizations
   server.registerTool(
     'list-organizations',
