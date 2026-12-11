@@ -3,7 +3,8 @@
     "nuntly": {
       "command": "npx",
       "args": [
-        "@nuntly/sdk-mcp"
+        "-y",
+        "@nuntly/sdk-mcp@2"
       ],
       "env": {
         "NUNTLY_API_KEY": "your-api-key"

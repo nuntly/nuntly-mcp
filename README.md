@@ -29,71 +29,9 @@ MCP server for [Nuntly](https://nuntly.com), the developer-first email platform.
 
 ## Setup
 
-### Claude Desktop
+Your MCP client starts the server with `npx -y @nuntly/sdk-mcp@2` and passes your API key in `NUNTLY_API_KEY`.
 
-Add to your Claude Desktop config:
-
-| OS | Path |
-|----|------|
-| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
-| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
-| Linux | `~/.config/Claude/claude_desktop_config.json` |
-
-```json
-{
-  "mcpServers": {
-    "nuntly": {
-      "command": "npx",
-      "args": ["@nuntly/sdk-mcp"],
-      "env": {
-        "NUNTLY_API_KEY": "your-api-key"
-      }
-    }
-  }
-}
-```
-
-### Claude Code
-
-Use the built-in `claude mcp add` command:
-
-```bash
-claude mcp add nuntly -- npx @nuntly/sdk-mcp
-```
-
-Then export `NUNTLY_API_KEY` in your shell, or paste this shape into `.mcp.json` manually:
-
-```json
-{
-  "mcpServers": {
-    "nuntly": {
-      "command": "npx",
-      "args": ["@nuntly/sdk-mcp"],
-      "env": {
-        "NUNTLY_API_KEY": "your-api-key"
-      }
-    }
-  }
-}
-```
-
-### Cursor
-
-Add to your Cursor MCP settings:
-
-```json
-{
-  "mcpServers": {
-    "nuntly": {
-      "command": "npx",
-      "args": ["@nuntly/sdk-mcp"],
-      "env": {
-        "NUNTLY_API_KEY": "your-api-key"
-      }
-    }
-  }
-}
-```
+To connect Claude Code, Cursor, VS Code or another client, from a one-line prompt or by hand, follow [Use Nuntly from an AI agent](https://nuntly.com/docs/guides/ai-agents), which links a page for each client. Each setup keeps your API key out of the files you commit.
 
 ## Environment variables
 
@@ -104,7 +42,7 @@ Add to your Cursor MCP settings:
 
 ## Programmatic usage
 
-`createMcpServer` and `registerTools` use the `McpServer` type of `@modelcontextprotocol/sdk` v1, with zod 3, for the whole 2.x line. Moving to `@modelcontextprotocol/server` v2 and zod 4 is planned for 3.0. Running the stdio server (`npx @nuntly/sdk-mcp`) is not affected.
+`createMcpServer` and `registerTools` use the `McpServer` type of `@modelcontextprotocol/sdk` v1, with zod 3, for the whole 2.x line. Moving to `@modelcontextprotocol/server` v2 and zod 4 is planned for 3.0. Running the stdio server (`npx -y @nuntly/sdk-mcp@2`) is not affected.
 
 `registerTools` takes your `Nuntly` client: your project needs a single copy of `@nuntly/sdk` that satisfies this package's dependency on it: the same version for a prerelease, this version or a later 2.x for a release. Check with `npm ls @nuntly/sdk` or your package manager's equivalent; `npm dedupe` merges duplicate copies.
 
@@ -144,7 +82,7 @@ Tools available:
 
 **Contact Properties**: `create-contact-property`, `delete-contact-property`, `list-contact-properties`, `retrieve-contact-property`, `update-contact-property`
 
-**Contacts**: `create-contact`, `delete-contact`, `list-contacts`, `retrieve-contact`, `update-contact`
+**Contacts**: `create-contact`, `create-contact-import`, `delete-contact`, `list-contact-imports`, `list-contacts`, `retrieve-contact`, `retrieve-contact-import`, `update-contact`
 
 **Domains**: `create-domain`, `delete-domain`, `list-domains`, `retrieve-domain`, `update-domain`
 
@@ -177,7 +115,7 @@ Tools available:
 ## FAQ
 
 **Does this require Node.js or Bun?**
-Either. The published package runs on Node.js 20+ via `npx @nuntly/sdk-mcp` and on Bun via `bunx @nuntly/sdk-mcp`. Most MCP clients spawn `npx` directly.
+Either. The published package runs on Node.js 20+ via `npx -y @nuntly/sdk-mcp@2` and on Bun via `bunx @nuntly/sdk-mcp@2`. Most MCP clients spawn `npx` directly.
 
 **Do I need an LLM provider account?**
 No. The MCP server only talks to the Nuntly API. The LLM client (Claude Desktop, Cursor, etc.) handles its own provider authentication.
@@ -207,13 +145,13 @@ Issues, bug reports, and feature requests are welcome at [github.com/nuntly/nunt
 Validate the JSON syntax of `claude_desktop_config.json` (a trailing comma silently breaks the whole file), fully quit and restart Claude Desktop, and confirm the `command` path resolves on your `$PATH` (try running it from a terminal first).
 
 **`NUNTLY_API_KEY missing` at startup**
-Grab a key from [nuntly.com](https://nuntly.com) and paste it under `env` in your MCP client config. The server reads the variable from the spawned process environment, not from your shell.
+Grab a key from [nuntly.com](https://nuntly.com) and set it as shown in the setup guide for [Claude Code](https://nuntly.com/docs/guides/ai-agents-claude-code), [Cursor](https://nuntly.com/docs/guides/ai-agents-cursor), [VS Code](https://nuntly.com/docs/guides/ai-agents-vscode), [Codex](https://nuntly.com/docs/guides/ai-agents-codex) or [Gemini CLI](https://nuntly.com/docs/guides/ai-agents-gemini-cli). The server reads the variable from the spawned process environment, not from your shell.
 
 **Tool returns `isError: true`**
 The text `content` block holds the HTTP status, the error message, the API error `code`, its `details` when the API sent any, and the request id. Use the request id when contacting support. A 401 means the API key is missing, revoked, or scoped to a different organization.
 
 **`command not found: npx`**
-Install Node.js 20 or later from [nodejs.org](https://nodejs.org). `npx` ships with Node and is the spawn target used by every MCP client in the examples above.
+Install Node.js 20 or later from [nodejs.org](https://nodejs.org). `npx` ships with Node and is what your MCP client runs to start the server.
 
 ## License
 

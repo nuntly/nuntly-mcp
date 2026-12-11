@@ -176,6 +176,20 @@
       }
     },
     {
+      "name": "domain event type a webhook can deliver",
+      "input": {
+        "payload": "{\"createdAt\":\"2025-10-24T10:00:00.000Z\",\"data\":{\"clickTracking\":true,\"createdAt\":\"2025-10-20T08:00:00.000Z\",\"id\":\"dns_01k8a1conformance\",\"name\":\"example.com\",\"openTracking\":false,\"orgId\":\"org_01k8a1conformance\",\"receiving\":false,\"receivingStatus\":\"disabled\",\"receivingStatusAt\":\"2025-10-20T08:00:00.000Z\",\"records\":[{\"fullname\":\"ntlyk3f._domainkey.example.com\",\"group\":\"DKIM\",\"name\":\"ntlyk3f._domainkey\",\"recordType\":\"TXT\",\"selector\":\"ntlyk3f\",\"status\":\"success\",\"statusAt\":\"2025-10-20T08:12:00.000Z\",\"ttl\":\"Auto\",\"value\":\"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC1conformance\"},{\"fullname\":\"_dmarc.example.com\",\"group\":\"DMARC\",\"name\":\"_dmarc\",\"recordType\":\"TXT\",\"status\":\"success\",\"statusAt\":\"2025-10-20T08:12:00.000Z\",\"ttl\":\"Auto\",\"value\":\"v=DMARC1; p=none;\"}],\"region\":\"eu-west-1\",\"sending\":true,\"sendingStatus\":\"paused\",\"sendingStatusAt\":\"2025-10-24T09:59:59.000Z\",\"status\":\"success\",\"statusAt\":\"2025-10-20T08:12:00.000Z\"},\"id\":\"evt_01k8a1conformance3\",\"type\":\"domain.updated\"}",
+        "header": "t=1761300000,v0=16a077184a79eeef0017f560a4727d9b4e710aaea40eba04ff483ae59f978780",
+        "secret": "whsec_cd35801e9442bfa289efd0b0f55fed6831a18720ea90ce1279a1c728f8edbb34",
+        "now": 1761300000
+      },
+      "expected": {
+        "outcome": "accept",
+        "eventType": "domain.updated",
+        "eventId": "evt_01k8a1conformance3"
+      }
+    },
+    {
       "name": "raw timestamp string is signed as sent",
       "input": {
         "payload": "{\"createdAt\":\"2025-10-24T10:00:00.000Z\",\"data\":{\"delivery\":{\"deliveredAt\":\"2025-10-24T09:59:59.000Z\",\"recipients\":[\"jane@example.org\"],\"remoteMtaIp\":\"192.0.2.10\",\"reportingMta\":\"a1-2.smtp-out.eu-west-1.amazonses.com\",\"smtpResponse\":\"250 2.0.0 OK\"},\"domainId\":\"dom_01k8a1conformance\",\"domainName\":\"example.com\",\"enqueuedAt\":\"2025-10-24T09:59:57.000Z\",\"from\":\"Acme \\u003chello@example.com\\u003e\",\"id\":\"em_01k8a1conformance\",\"messageId\":\"0102019a1b2c3d4e-conformance-000000\",\"orgId\":\"org_01k8a1conformance\",\"sentAt\":\"2025-10-24T09:59:58.000Z\",\"subject\":\"Café \\u0026 \\u003cb\\u003ebold\\u003c/b\\u003e receipts\",\"to\":[\"jane@example.org\"]},\"id\":\"evt_01k8a1conformance\",\"type\":\"email.delivered\"}",

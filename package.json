@@ -1,6 +1,15 @@
 {
   "name": "@nuntly/sdk-mcp",
-  "version": "2.0.0",
+  "version": "2.1.0",
+  "description": "MCP server for the Nuntly email API: gives AI agents tools to send emails and manage domains, webhooks, inboxes, contacts and broadcasts.",
+  "keywords": [
+    "nuntly",
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "email",
+    "ai-agents"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -44,7 +53,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@nuntly/sdk": "^2.0.0",
+    "@nuntly/sdk": "^2.1.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "zod": "^3.25.76"
   },

@@ -73,6 +73,94 @@ export const broadcastResponseOutput = () =>
     .passthrough();
 export const broadcastStatusOutput = () =>
   z.enum(['draft', 'scheduled', 'queued', 'sending', 'sent', 'paused', 'failed']).or(z.string());
+export const contactImportFailureReasonOutput = () =>
+  z.enum(['invalid_format', 'file_too_large', 'processing_timeout']).or(z.string());
+export const contactImportFileOutput = () =>
+  z
+    .object({
+      receivedAt: z.string().describe('When the file was received.'),
+      size: z.number().describe('The size of the received file, in bytes.'),
+      sha256: z
+        .string()
+        .nullable()
+        .describe('The SHA-256 of the file, in lowercase hexadecimal. Null until the whole file is read.'),
+    })
+    .passthrough();
+export const contactImportFormatOutput = () => z.enum(['csv']).or(z.string());
+export const contactImportInitiatorOutput = () =>
+  z
+    .object({
+      type: z.enum(['api_key', 'user']).or(z.string()),
+      id: z.string().describe('The id of the API key or user. Kept after it is deleted.'),
+    })
+    .passthrough();
+export const contactImportOnConflictOutput = () => z.enum(['upsert', 'skip']).or(z.string());
+export const contactImportResponseOutput = () =>
+  z
+    .object({
+      id: z.string().describe('The id of the contact import.'),
+      status: contactImportStatusOutput().describe('The lifecycle state of the import.'),
+      failureReason: contactImportFailureReasonOutput().nullable().describe('Why the import failed.'),
+      onConflict: contactImportOnConflictOutput().describe(
+        'What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip).',
+      ),
+      format: contactImportFormatOutput().describe('The file format.'),
+      declaredFileSize: z
+        .number()
+        .nullable()
+        .describe(
+          'The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file.',
+        ),
+      columnMapping: z
+        .record(z.string(), z.unknown())
+        .nullable()
+        .describe(
+          'Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored.',
+        ),
+      segments: z.array(contactImportSegmentOutput()),
+      topics: z.array(contactImportTopicOutput()),
+      file: contactImportFileOutput().nullable().describe('The received file. Null until processing starts.'),
+      rows: contactImportRowsOutput(),
+      unresolvedReferences: z
+        .array(
+          z.union([
+            z.object({ type: z.enum(['segment']).or(z.string()), id: z.string() }).passthrough(),
+            z.object({ type: z.enum(['topic']).or(z.string()), id: z.string() }).passthrough(),
+            z.object({ type: z.enum(['property']).or(z.string()), name: z.string() }).passthrough(),
+          ]),
+        )
+        .describe(
+          'Requested segments, topics or properties that no longer existed while the import was processed. They were skipped.',
+        ),
+      initiator: contactImportInitiatorOutput().describe('Who created the import.'),
+      consentConfirmedAt: z.string().nullable().describe('When consent for the imported contacts was confirmed.'),
+      processingStartedAt: z.string().nullable().describe('When processing started.'),
+      finishedAt: z.string().nullable().describe('When the import reached its final state.'),
+      createdAt: z.string().describe('Date at which the object was created (ISO 8601 format)'),
+      updatedAt: z.string().describe('Date at which the object was updated (ISO 8601 format)'),
+    })
+    .passthrough();
+export const contactImportRowsOutput = () =>
+  z
+    .object({
+      total: z.number().nullable().describe('The number of data rows. Null until the file structure is checked.'),
+      created: z.number().describe('Rows that created a contact.'),
+      updated: z.number().describe('Rows that updated an existing contact.'),
+      skipped: z.number().describe('Rows left unchanged because the contact exists and onConflict is skip.'),
+      failed: z.number().describe('Rows that wrote nothing.'),
+    })
+    .passthrough();
+export const contactImportSegmentOutput = () =>
+  z.object({ id: z.string().describe('The id of a segment.') }).passthrough();
+export const contactImportStatusOutput = () =>
+  z.enum(['awaiting_upload', 'processing', 'completed', 'failed', 'expired', 'canceled']).or(z.string());
+export const contactImportTopicOutput = () =>
+  z
+    .object({
+      id: z.string().describe('The id of a topic.'),
+      state: topicMembershipStateOutput().describe('The subscribe/unsubscribe state.'),
+    })
+    .passthrough();
 export const contactPropertyResponseOutput = () =>
   z
     .object({
@@ -211,6 +299,9 @@ export const eventTypeOutput = () =>
       'message.agent.triggered',
       'message.sent',
       'message.rejected',
+      'domain.created',
+      'domain.updated',
+      'domain.deleted',
     ])
     .or(z.string());
 export const idResponseOutput = () =>
@@ -291,6 +382,11 @@ export const templateResponseOutput = () =>
       id: z.string().describe('The id of the template.'),
       name: z.string().describe('A name for the template, shown only to your team.'),
       status: z.enum(['draft', 'published']).or(z.string()).describe('The lifecycle state of the template.'),
+      type: z.enum(['transactional', 'broadcast']).or(z.string()).describe('What the template is sent as.'),
+      alias: z
+        .string()
+        .describe('A unique name within the organization, usable in place of the template id.')
+        .optional(),
       createdAt: z.string().describe('Date at which the object was created (ISO 8601 format)'),
       updatedAt: z.string().describe('Date at which the object was updated (ISO 8601 format)'),
     })
@@ -338,6 +434,7 @@ export const threadResponseOutput = () =>
       agentId: z.string().nullable().describe('The AI agent identifier.'),
     })
     .passthrough();
+export const topicMembershipStateInput = () => z.enum(['subscribed', 'unsubscribed']);
 export const topicMembershipStateOutput = () => z.enum(['subscribed', 'unsubscribed']).or(z.string());
 export const topicResponseOutput = () =>
   z
@@ -365,6 +462,9 @@ export const webhookEventTypeInput = () =>
     'message.agent.triggered',
     'message.sent',
     'message.rejected',
+    'domain.created',
+    'domain.updated',
+    'domain.deleted',
   ]);
 export const webhookMutableStatusInput = () => z.enum(['enabled', 'disabled']);
 export const webhookStatusOutput = () => z.enum(['enabled', 'disabled', 'revoked']).or(z.string());

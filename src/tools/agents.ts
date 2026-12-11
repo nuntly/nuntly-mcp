@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { AgentMemoryQuery, AgentMemoryRequest, Nuntly } from '@nuntly/sdk';
 import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { formatError, formatStructuredResult, inputMap } from '../helpers.js';
 import { agentMemoryOutput } from '../schemas.js';
 
 export function registerAgentsTools(server: McpServer, nuntly: Nuntly): void {
@@ -60,19 +60,16 @@ export function registerAgentsTools(server: McpServer, nuntly: Nuntly): void {
             .string()
             .describe('The id of a thread in your organization. Scopes memory to that thread.')
             .optional(),
-          memory: z
-            .record(
-              z.string(),
-              z
-                .union([
-                  z.string(),
-                  z.number(),
-                  z.boolean(),
-                  z.array(z.union([z.string(), z.number(), z.boolean()]).nullable()),
-                ])
-                .nullable(),
-            )
-            .describe('The agent memory key-value data.'),
+          memory: inputMap(
+            z
+              .union([
+                z.string(),
+                z.number(),
+                z.boolean(),
+                z.array(z.union([z.string(), z.number(), z.boolean()]).nullable()),
+              ])
+              .nullable(),
+          ).describe('The agent memory key-value data.'),
           summary: z.string().nullable().describe('A human-readable conversation summary.').optional(),
         })
         .strict(),

@@ -10,7 +10,8 @@ export function registerTopicsTools(server: McpServer, nuntly: Nuntly): void {
     'create-topic',
     {
       title: 'Create Topic',
-      description: 'Create a topic.',
+      description:
+        'Creates a topic, such as a newsletter or product updates, that contacts can unsubscribe from without leaving your other emails. All start subscribed.',
       inputSchema: z
         .object({
           name: z.string().describe('A name for the topic, shown to your team. Stored lowercased and trimmed.'),
@@ -35,7 +36,8 @@ export function registerTopicsTools(server: McpServer, nuntly: Nuntly): void {
     'delete-topic',
     {
       title: 'Delete Topic',
-      description: 'Delete a topic.',
+      description:
+        'Deletes a topic. Refused while a contact is unsubscribed from it, or until every broadcast that uses the topic is sent or failed.',
       inputSchema: z
         .object({
           topicId: z.string().describe('The topicId'),
@@ -60,7 +62,8 @@ export function registerTopicsTools(server: McpServer, nuntly: Nuntly): void {
     'list-topics',
     {
       title: 'List Topics',
-      description: 'List the organization topics.',
+      description:
+        'Lists your topics, newest first. Topics let contacts unsubscribe from one kind of email, such as a newsletter, and keep getting the others.',
       inputSchema: z
         .object({
           cursor: z.string().describe('Pagination cursor from a previous response').optional(),
@@ -96,7 +99,8 @@ export function registerTopicsTools(server: McpServer, nuntly: Nuntly): void {
     'retrieve-topic',
     {
       title: 'Retrieve Topic',
-      description: 'Retrieve one topic.',
+      description:
+        'Retrieves a topic with its name and the dates it was created and last changed. List its memberships to see who unsubscribed from it.',
       inputSchema: z
         .object({
           topicId: z.string().describe('The topicId'),
@@ -121,7 +125,8 @@ export function registerTopicsTools(server: McpServer, nuntly: Nuntly): void {
     'update-topic',
     {
       title: 'Update Topic',
-      description: 'Rename a topic.',
+      description:
+        'Renames a topic. Each topic name is unique in your organization, so a name already used by another topic is refused. Subscriptions are kept.',
       inputSchema: z
         .object({
           topicId: z.string().describe('The topicId'),

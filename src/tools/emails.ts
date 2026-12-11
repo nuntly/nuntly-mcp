@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CreateBulkEmailsRequest, CreateEmailRequest, CursorPageParams, Nuntly } from '@nuntly/sdk';
 import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { formatError, formatStructuredResult, inputMap } from '../helpers.js';
 import { emailContentItemOutput, emailStatusOutput, eventTypeOutput, tagInput } from '../schemas.js';
 
 export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
@@ -20,7 +20,9 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
       outputSchema: z
         .object({
           id: z.string().describe('The id of the email'),
-          status: emailStatusOutput().describe('The status of the email.'),
+          status: emailStatusOutput().describe(
+            'The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.',
+          ),
         })
         .passthrough(),
       annotations: { openWorldHint: true, destructiveHint: true },
@@ -106,7 +108,9 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
                 from: z.string().describe('The e-mail address of the sender'),
                 to: z.union([z.string(), z.array(z.string())]).describe('The primary recipient(s) of the email'),
                 subject: z.string().describe('The subject of the e-mail'),
-                status: emailStatusOutput().describe('The status of the email.'),
+                status: emailStatusOutput().describe(
+                  'The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.',
+                ),
                 createdAt: z.string().describe('Date at which the object was created (ISO 8601 format)'),
                 scheduledAt: z.string().describe('The date at which the email is scheduled to be sent').optional(),
               })
@@ -155,7 +159,9 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
             .union([z.string(), z.array(z.string())])
             .describe('The blind carbon copy recipient(s) of the email')
             .optional(),
-          status: emailStatusOutput().describe('The status of the email.'),
+          status: emailStatusOutput().describe(
+            'The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.',
+          ),
           statusReason: z
             .record(z.string(), z.unknown())
             .describe('May provide more informations about the status')
@@ -193,6 +199,8 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
             .optional(),
           variables: z.record(z.string(), z.unknown()).describe('The variables for the template').optional(),
           scheduledAt: z.string().describe('The date at which the email is scheduled to be sent').optional(),
+          templateId: z.string().describe('The template the email was sent from').optional(),
+          templateVersionId: z.string().describe('The template content version the email was sent from').optional(),
           createdAt: z.string().describe('Date at which the object was created (ISO 8601 format)'),
         })
         .passthrough(),
@@ -357,10 +365,14 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
               "The email address where replies should be sent. If a recipient replies, the response will go to this address instead of the sender's email address",
             )
             .optional(),
-          subject: z.string().describe('The subject of the e-mail'),
+          subject: z.string().describe('The subject of the e-mail').optional(),
+          template: z
+            .string()
+            .describe('The id or the alias of a transactional template to send. The subject then becomes optional.')
+            .optional(),
           text: z.string().describe('The plaintext version of the email').optional(),
           html: z.string().describe('The HTML version of the email').optional(),
-          headers: z.record(z.string(), z.string()).describe('The headers to add to the email').optional(),
+          headers: inputMap(z.string()).describe('The headers to add to the email').optional(),
           tags: z.array(tagInput()).describe('The tags to add to the email').optional(),
           attachments: z
             .array(
@@ -377,8 +389,7 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
             )
             .describe('The attachements to add to the email')
             .optional(),
-          variables: z
-            .record(z.string(), z.union([z.string(), z.number(), z.boolean()]).nullable())
+          variables: inputMap(z.union([z.string(), z.number(), z.boolean()]).nullable())
             .describe('The variables for the template')
             .optional(),
           scheduledAt: z.string().describe('The date at which the email is scheduled to be sent').optional(),
@@ -387,7 +398,9 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
       outputSchema: z
         .object({
           id: z.string().describe('The id of the email'),
-          status: emailStatusOutput().describe('The status of the email.'),
+          status: emailStatusOutput().describe(
+            'The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.',
+          ),
         })
         .passthrough(),
       annotations: { openWorldHint: true },
@@ -434,12 +447,15 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
                 )
                 .optional(),
               subject: z.string().describe('The subject of the e-mail').optional(),
+              template: z
+                .string()
+                .describe('The id or the alias of a transactional template to send. The subject then becomes optional.')
+                .optional(),
               text: z.string().describe('The plaintext version of the email').optional(),
               html: z.string().describe('The HTML version of the email').optional(),
-              headers: z.record(z.string(), z.string()).describe('The headers to add to the email').optional(),
+              headers: inputMap(z.string()).describe('The headers to add to the email').optional(),
               tags: z.array(tagInput()).describe('The tags to add to the email').optional(),
-              variables: z
-                .record(z.string(), z.union([z.string(), z.number(), z.boolean()]).nullable())
+              variables: inputMap(z.union([z.string(), z.number(), z.boolean()]).nullable())
                 .describe('The variables for the template')
                 .optional(),
             })
@@ -470,12 +486,17 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
                     )
                     .optional(),
                   subject: z.string().describe('The subject of the e-mail').optional(),
+                  template: z
+                    .string()
+                    .describe(
+                      'The id or the alias of a transactional template to send. The subject then becomes optional.',
+                    )
+                    .optional(),
                   text: z.string().describe('The plaintext version of the email').optional(),
                   html: z.string().describe('The HTML version of the email').optional(),
-                  headers: z.record(z.string(), z.string()).describe('The headers to add to the email').optional(),
+                  headers: inputMap(z.string()).describe('The headers to add to the email').optional(),
                   tags: z.array(tagInput()).describe('The tags to add to the email').optional(),
-                  variables: z
-                    .record(z.string(), z.union([z.string(), z.number(), z.boolean()]).nullable())
+                  variables: inputMap(z.union([z.string(), z.number(), z.boolean()]).nullable())
                     .describe('The variables for the template')
                     .optional(),
                 })

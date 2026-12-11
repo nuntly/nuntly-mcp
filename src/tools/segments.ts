@@ -10,7 +10,8 @@ export function registerSegmentsTools(server: McpServer, nuntly: Nuntly): void {
     'create-segment',
     {
       title: 'Create Segment',
-      description: 'Create an organization-level static segment.',
+      description:
+        'Creates a segment, a named group of contacts such as beta users or VIP customers. Add contacts to it, then send a broadcast to that group only.',
       inputSchema: z
         .object({
           name: z.string().describe('A name for the segment, shown to your team. Stored lowercased and trimmed.'),
@@ -35,7 +36,8 @@ export function registerSegmentsTools(server: McpServer, nuntly: Nuntly): void {
     'delete-segment',
     {
       title: 'Delete Segment',
-      description: 'Delete a segment.',
+      description:
+        'Deletes a segment and empties it, without deleting its contacts. Refused until every broadcast that targets the segment is sent or failed.',
       inputSchema: z
         .object({
           segmentId: z.string().describe('The segmentId'),
@@ -60,7 +62,8 @@ export function registerSegmentsTools(server: McpServer, nuntly: Nuntly): void {
     'list-segments',
     {
       title: 'List Segments',
-      description: 'List the organization segments.',
+      description:
+        'Lists the segments of your organization, newest first. A segment lets a broadcast reach one group of contacts instead of your whole audience.',
       inputSchema: z
         .object({
           cursor: z.string().describe('Pagination cursor from a previous response').optional(),
@@ -96,7 +99,8 @@ export function registerSegmentsTools(server: McpServer, nuntly: Nuntly): void {
     'retrieve-segment',
     {
       title: 'Retrieve Segment',
-      description: 'Retrieve one segment.',
+      description:
+        'Retrieves a segment with its name and the dates it was created and last changed. List its members to see which contacts a broadcast would reach.',
       inputSchema: z
         .object({
           segmentId: z.string().describe('The segmentId'),
@@ -121,7 +125,8 @@ export function registerSegmentsTools(server: McpServer, nuntly: Nuntly): void {
     'update-segment',
     {
       title: 'Update Segment',
-      description: 'Rename a segment.',
+      description:
+        'Renames a segment. Each segment name is unique in your organization, so a name already used by another segment is refused. Its members are kept.',
       inputSchema: z
         .object({
           segmentId: z.string().describe('The segmentId'),

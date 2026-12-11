@@ -1,3 +1,17 @@
+import { z } from 'zod';
+
+const PROTO = Symbol('__proto__');
+
+/** An input map that keeps a `__proto__` key, which a zod record drops, so the API can refuse it. */
+export function inputMap<T extends z.ZodTypeAny>(value: T) {
+  return z
+    .record(
+      z.string().transform((key) => (key === '__proto__' ? PROTO : key)),
+      value,
+    )
+    .transform(({ [PROTO]: proto, ...map }) => (proto === undefined ? map : { ...map, ['__proto__']: proto }));
+}
+
 export function formatResult(data: unknown) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(data, null, 2) }] };
 }
