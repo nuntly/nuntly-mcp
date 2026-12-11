@@ -1,10 +1,9 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CreateContactPropertyRequest, CursorPageParams, Nuntly, UpdateContactPropertyRequest } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
 import { contactPropertyResponseOutput, idResponseOutput } from '../schemas.js';
 
-export function registerContactPropertiesTools(server: McpServer, nuntly: Nuntly): void {
+export function registerContactPropertiesTools(server: ToolServer, nuntly: Nuntly): void {
   // POST /contact-properties
   server.registerTool(
     'create-contact-property',

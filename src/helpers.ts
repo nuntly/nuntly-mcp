@@ -1,15 +1,22 @@
-import { z } from 'zod';
+import { z } from 'zod/v4';
 
 const PROTO = Symbol('__proto__');
 
 /** An input map that keeps a `__proto__` key, which a zod record drops, so the API can refuse it. */
-export function inputMap<T extends z.ZodTypeAny>(value: T) {
-  return z
-    .record(
-      z.string().transform((key) => (key === '__proto__' ? PROTO : key)),
-      value,
-    )
-    .transform(({ [PROTO]: proto, ...map }) => (proto === undefined ? map : { ...map, ['__proto__']: proto }));
+export function inputMap<T extends z.ZodType>(value: T) {
+  return z.preprocess(hideProto, z.looseRecord(z.string(), value)).transform((map) => {
+    const proto = Reflect.get(map, PROTO) as z.output<T> | undefined;
+    if (proto === undefined) return map;
+    Reflect.deleteProperty(map, PROTO);
+    return { ...map, ['__proto__']: proto };
+  });
+}
+
+// A zod record drops a `__proto__` key before validation; a loose record passes this symbol key through.
+function hideProto(input: unknown): unknown {
+  if (typeof input !== 'object' || input === null || !Object.hasOwn(input, '__proto__')) return input;
+  const { ['__proto__']: proto, ...map } = input as Record<string, unknown>;
+  return { ...map, [PROTO]: proto };
 }
 
 export function formatResult(data: unknown) {
@@ -60,4 +67,21 @@ export function formatError(error: unknown) {
     parts.push(`Retry after ${seconds} ${seconds === 1 ? 'second' : 'seconds'}.`);
   }
   return { content: [{ type: 'text' as const, text: parts.join(' - ') }], isError: true };
+}
+
+type ToolResult = ReturnType<typeof formatResult | typeof formatStructuredResult | typeof formatError>;
+
+// The registration surface the tools are written against; `registerTools` accepts any server that has it.
+export interface ToolServer {
+  registerTool<Input extends z.ZodType = z.ZodType>(
+    name: string,
+    config: {
+      title: string;
+      description: string;
+      inputSchema?: Input;
+      outputSchema?: z.ZodType;
+      annotations: Record<string, boolean>;
+    },
+    cb: (args: z.output<Input>) => Promise<ToolResult>,
+  ): unknown;
 }

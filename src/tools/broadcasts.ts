@@ -1,4 +1,3 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type {
   CreateBroadcastRequest,
   CursorPageParams,
@@ -6,11 +5,11 @@ import type {
   SendBroadcastRequest,
   UpdateBroadcastRequest,
 } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult, inputMap } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, inputMap, type ToolServer } from '../helpers.js';
 import { broadcastResponseOutput, broadcastStatusOutput, idResponseOutput } from '../schemas.js';
 
-export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void {
+export function registerBroadcastsTools(server: ToolServer, nuntly: Nuntly): void {
   // POST /broadcasts
   server.registerTool(
     'create-broadcast',

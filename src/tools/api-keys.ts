@@ -1,10 +1,9 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CreateApiKeyRequest, CursorPageParams, Nuntly, UpdateApiKeyRequest } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
 import { apiKeyResponseOutput, apiKeyStatusOutput } from '../schemas.js';
 
-export function registerApiKeysTools(server: McpServer, nuntly: Nuntly): void {
+export function registerApiKeysTools(server: ToolServer, nuntly: Nuntly): void {
   // POST /api-keys
   server.registerTool(
     'create-api-key',

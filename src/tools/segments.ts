@@ -1,10 +1,9 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CreateSegmentRequest, CursorPageParams, Nuntly, UpdateSegmentRequest } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
 import { idResponseOutput, segmentResponseOutput } from '../schemas.js';
 
-export function registerSegmentsTools(server: McpServer, nuntly: Nuntly): void {
+export function registerSegmentsTools(server: ToolServer, nuntly: Nuntly): void {
   // POST /segments
   server.registerTool(
     'create-segment',

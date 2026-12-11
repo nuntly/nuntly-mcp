@@ -1,5 +1,5 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { Nuntly } from '@nuntly/sdk';
+import type { ToolServer } from './helpers.js';
 import { registerAgentsTools } from './tools/agents.js';
 import { registerApiKeysTools } from './tools/api-keys.js';
 import { registerBroadcastsTools } from './tools/broadcasts.js';
@@ -20,24 +20,30 @@ import { registerTopicsTools } from './tools/topics.js';
 import { registerWebhooksTools } from './tools/webhooks.js';
 import { registerWebhooksEventsTools } from './tools/webhooks-events.js';
 
-export function registerTools(server: McpServer, nuntly: Nuntly): void {
-  registerAgentsTools(server, nuntly);
-  registerApiKeysTools(server, nuntly);
-  registerBroadcastsTools(server, nuntly);
-  registerContactPropertiesTools(server, nuntly);
-  registerContactsTools(server, nuntly);
-  registerDomainsTools(server, nuntly);
-  registerEmailsTools(server, nuntly);
-  registerInboxesTools(server, nuntly);
-  registerMessagesTools(server, nuntly);
-  registerNamespacesTools(server, nuntly);
-  registerOrganizationsTools(server, nuntly);
-  registerSegmentMembershipsTools(server, nuntly);
-  registerSegmentsTools(server, nuntly);
-  registerTemplatesTools(server, nuntly);
-  registerThreadsTools(server, nuntly);
-  registerTopicMembershipsTools(server, nuntly);
-  registerTopicsTools(server, nuntly);
-  registerWebhooksTools(server, nuntly);
-  registerWebhooksEventsTools(server, nuntly);
+/** An MCP server to register the tools on: `McpServer` from `@modelcontextprotocol/sdk` v1 or `@modelcontextprotocol/server` v2, or any object with its `registerTool` method. */
+export interface ToolRegistrar {
+  registerTool(name: string, config: never, cb: never): unknown;
+}
+
+export function registerTools(server: ToolRegistrar, nuntly: Nuntly): void {
+  const tools = server as ToolServer;
+  registerAgentsTools(tools, nuntly);
+  registerApiKeysTools(tools, nuntly);
+  registerBroadcastsTools(tools, nuntly);
+  registerContactPropertiesTools(tools, nuntly);
+  registerContactsTools(tools, nuntly);
+  registerDomainsTools(tools, nuntly);
+  registerEmailsTools(tools, nuntly);
+  registerInboxesTools(tools, nuntly);
+  registerMessagesTools(tools, nuntly);
+  registerNamespacesTools(tools, nuntly);
+  registerOrganizationsTools(tools, nuntly);
+  registerSegmentMembershipsTools(tools, nuntly);
+  registerSegmentsTools(tools, nuntly);
+  registerTemplatesTools(tools, nuntly);
+  registerThreadsTools(tools, nuntly);
+  registerTopicMembershipsTools(tools, nuntly);
+  registerTopicsTools(tools, nuntly);
+  registerWebhooksTools(tools, nuntly);
+  registerWebhooksEventsTools(tools, nuntly);
 }

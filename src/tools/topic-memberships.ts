@@ -1,10 +1,9 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CursorPageParams, Nuntly, SetContactTopicMembershipRequest } from '@nuntly/sdk';
-import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { z } from 'zod/v4';
+import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
 import { topicMembershipStateInput, topicMembershipStateOutput } from '../schemas.js';
 
-export function registerTopicMembershipsTools(server: McpServer, nuntly: Nuntly): void {
+export function registerTopicMembershipsTools(server: ToolServer, nuntly: Nuntly): void {
   // GET /contacts/{contactId}/topics
   server.registerTool(
     'list-contact-topics',
