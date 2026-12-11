@@ -11,7 +11,7 @@ export function registerWebhooksEventsTools(server: McpServer, nuntly: Nuntly): 
     {
       title: 'List Webhook Event Deliveries',
       description:
-        'Lists the delivery attempts of a webhook event to an endpoint, with the status, HTTP response code, response data, and delivery time of each attempt.',
+        'Lists the delivery attempts of a webhook event to an endpoint, with the status, code (HTTP status or a reason such as `dns_error`) and response of each.',
       inputSchema: z
         .object({
           id: z.string().describe('The webhook ID'),

@@ -21,10 +21,16 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'create-template',
     {
       title: 'Create Template',
-      description: 'Create a template.',
+      description:
+        'Creates a template for a broadcast or a transactional email, with a name and an optional alias. Write its content as versions, then publish one.',
       inputSchema: z
         .object({
           name: z.string().describe('A name for the template, shown only to your team.'),
+          type: z.enum(['transactional', 'broadcast']).describe('What the template is sent as.').optional(),
+          alias: z
+            .string()
+            .describe('A unique name within the organization, usable in place of the template id.')
+            .optional(),
         })
         .strict(),
       outputSchema: templateResponseOutput(),
@@ -46,7 +52,8 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'create-template-version',
     {
       title: 'Create Template Version',
-      description: 'Create a draft version of a template.',
+      description:
+        'Writes new content for a template as a draft version: subject, HTML, optional text and the variables it uses. Publish it when it is ready.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
@@ -90,7 +97,8 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'delete-template',
     {
       title: 'Delete Template',
-      description: 'Delete a template and its versions.',
+      description:
+        'Deletes a template and all its versions. Refused once any broadcast, sent ones included, uses the template or one of its versions.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
@@ -115,7 +123,8 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'list-template-versions',
     {
       title: 'List Template Versions',
-      description: 'List the versions of a template.',
+      description:
+        'Lists the versions of a template, newest first, to compare drafts with the published version and see when each one was published.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
@@ -156,7 +165,8 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'list-templates',
     {
       title: 'List Templates',
-      description: 'List the organization templates.',
+      description:
+        'Lists the templates of your organization, newest first, with their name, type, alias and whether a version has been published yet.',
       inputSchema: z
         .object({
           cursor: z.string().describe('Pagination cursor from a previous response').optional(),
@@ -192,7 +202,8 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'publish-template-version',
     {
       title: 'Publish Template Version',
-      description: 'Publish a draft template version.',
+      description:
+        'Publishes a draft version so new broadcasts and new sends of the template use it. Its content is checked first, and a version that fails is refused.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
@@ -224,7 +235,8 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'retrieve-template',
     {
       title: 'Retrieve Template',
-      description: 'Retrieve one template.',
+      description:
+        'Retrieves a template with its name, its type, broadcast or transactional, its optional alias, and whether a version has been published yet.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
@@ -249,7 +261,8 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'retrieve-template-version',
     {
       title: 'Retrieve Template Version',
-      description: 'Retrieve one content version.',
+      description:
+        'Retrieves a template version with its subject, its status, its variables and the date it was published. Download its HTML and text separately.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
@@ -276,7 +289,8 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'retrieve-template-version-content',
     {
       title: 'Retrieve Template Version Content',
-      description: "Get download links for a version's HTML and text.",
+      description:
+        'Gives temporary links to download the HTML and text content of a template version, with the time each link expires or why it is missing.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
@@ -308,11 +322,13 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
     'update-template',
     {
       title: 'Update Template',
-      description: 'Rename a template.',
+      description:
+        'Renames a template, or sets, changes or removes the alias you use to send it. An alias already used by another template is refused.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
           name: z.string().describe('A name for the template, shown only to your team.').optional(),
+          alias: z.string().nullable().describe('Set to null to remove the alias.').optional(),
         })
         .strict(),
       outputSchema: idResponseOutput(),

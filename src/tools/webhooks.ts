@@ -21,7 +21,9 @@ export function registerWebhooksTools(server: McpServer, nuntly: Nuntly): void {
       inputSchema: z
         .object({
           name: z.string().describe('The name of the webhook').optional(),
-          endpointUrl: z.string().describe('The endpoint URL of the webhook'),
+          endpointUrl: z
+            .string()
+            .describe('The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot.'),
           status: webhookMutableStatusInput().describe('The status of the webhook.').optional(),
           events: z.array(webhookEventTypeInput()).describe('The event types to subscribe to'),
         })
@@ -195,7 +197,10 @@ export function registerWebhooksTools(server: McpServer, nuntly: Nuntly): void {
         .object({
           id: z.string().describe('The webhook ID'),
           name: z.string().describe('The name of the webhook').optional(),
-          endpointUrl: z.string().describe('The endpoint URL of the webhook').optional(),
+          endpointUrl: z
+            .string()
+            .describe('The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot.')
+            .optional(),
           events: z.array(webhookEventTypeInput()).describe('The event types to subscribe to').optional(),
           status: webhookMutableStatusInput().describe('The status of the webhook.').optional(),
           rotateSecret: z.boolean().describe('If true, a new signing secret will be generated').optional(),

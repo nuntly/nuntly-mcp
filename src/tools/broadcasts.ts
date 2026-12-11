@@ -7,7 +7,7 @@ import type {
   UpdateBroadcastRequest,
 } from '@nuntly/sdk';
 import { z } from 'zod';
-import { formatError, formatStructuredResult } from '../helpers.js';
+import { formatError, formatStructuredResult, inputMap } from '../helpers.js';
 import { broadcastResponseOutput, broadcastStatusOutput, idResponseOutput } from '../schemas.js';
 
 export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void {
@@ -16,7 +16,8 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
     'create-broadcast',
     {
       title: 'Create Broadcast',
-      description: 'Create a broadcast for your contacts.',
+      description:
+        'Creates a draft broadcast to email your contacts: pick a sender on a verified domain, a template, a subject and an audience. Nothing is sent yet.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The template to send.').optional(),
@@ -31,8 +32,7 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
             .optional(),
           topicId: z.string().describe('The topic to send to.').optional(),
           segmentId: z.string().describe('The segment to send to.').optional(),
-          variables: z
-            .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
+          variables: inputMap(z.union([z.string(), z.number(), z.boolean()]))
             .describe('Variable values keyed by declared name.')
             .optional(),
         })
@@ -56,7 +56,8 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
     'delete-broadcast',
     {
       title: 'Delete Broadcast',
-      description: 'Delete a draft, scheduled, or failed broadcast.',
+      description:
+        'Deletes a draft, scheduled or failed broadcast. A broadcast that is sending or already sent stays in your history and cannot be deleted.',
       inputSchema: z
         .object({
           broadcastId: z.string().describe('The broadcastId'),
@@ -81,7 +82,8 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
     'list-broadcast-recipients',
     {
       title: 'List Broadcast Recipients',
-      description: 'List the recipients of a broadcast.',
+      description:
+        'Lists who a broadcast was sent to and what happened to each message, newest first, so you can follow delivery once the broadcast goes out.',
       inputSchema: z
         .object({
           broadcastId: z.string().describe('The broadcastId'),
@@ -147,7 +149,8 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
     'list-broadcasts',
     {
       title: 'List Broadcasts',
-      description: 'List the organization broadcasts.',
+      description:
+        'Lists your broadcasts, newest first, to follow what is still a draft, what is scheduled, what is sending and what has already been sent.',
       inputSchema: z
         .object({
           cursor: z.string().describe('Pagination cursor from a previous response').optional(),
@@ -183,7 +186,8 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
     'retrieve-broadcast',
     {
       title: 'Retrieve Broadcast',
-      description: 'Retrieve a broadcast and its status.',
+      description:
+        'Retrieves a broadcast to check where it stands: its status and since when, its sender, subject, template, audience and personalization values.',
       inputSchema: z
         .object({
           broadcastId: z.string().describe('The broadcastId'),
@@ -208,7 +212,8 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
     'send-broadcast',
     {
       title: 'Send Broadcast',
-      description: 'Send a broadcast now or schedule it.',
+      description:
+        'Sends a broadcast to its audience right away, or schedules it for a later date. The request returns as soon as the send is accepted.',
       inputSchema: z
         .object({
           broadcastId: z.string().describe('The broadcastId'),
@@ -240,7 +245,8 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
     'update-broadcast',
     {
       title: 'Update Broadcast',
-      description: 'Edit a draft or scheduled broadcast.',
+      description:
+        'Changes the sender, name, subject, template, audience or personalization of a draft or scheduled broadcast, or moves a scheduled one back to draft.',
       inputSchema: z
         .object({
           broadcastId: z.string().describe('The broadcastId'),
@@ -261,8 +267,7 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
             .optional(),
           topicId: z.string().nullable().describe('Set to null to remove the topic.').optional(),
           segmentId: z.string().nullable().describe('Set to null to remove the segment.').optional(),
-          variables: z
-            .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
+          variables: inputMap(z.union([z.string(), z.number(), z.boolean()]))
             .describe('Replaces the stored values. Send {} to clear them.')
             .optional(),
           status: z.enum(['draft']).describe('Only draft is accepted.').optional(),

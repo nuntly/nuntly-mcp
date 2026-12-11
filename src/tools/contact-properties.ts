@@ -10,7 +10,8 @@ export function registerContactPropertiesTools(server: McpServer, nuntly: Nuntly
     'create-contact-property',
     {
       title: 'Create Contact Property',
-      description: 'Create a contact property.',
+      description:
+        'Creates a contact property, such as a plan or a first name, to store on your contacts and use in your templates. Its name and type are final.',
       inputSchema: z
         .object({
           name: z
@@ -46,7 +47,8 @@ export function registerContactPropertiesTools(server: McpServer, nuntly: Nuntly
     'delete-contact-property',
     {
       title: 'Delete Contact Property',
-      description: 'Delete a contact property.',
+      description:
+        'Deletes a contact property you no longer use. Refused while a contact still has a value for it, so clear those values from your contacts first.',
       inputSchema: z
         .object({
           contactPropertyId: z.string().describe('The contactPropertyId'),
@@ -71,7 +73,8 @@ export function registerContactPropertiesTools(server: McpServer, nuntly: Nuntly
     'list-contact-properties',
     {
       title: 'List Contact Properties',
-      description: 'List the organization contact properties.',
+      description:
+        'Lists the contact properties of your organization: the fields you store on each contact to personalize your broadcasts, newest first.',
       inputSchema: z
         .object({
           cursor: z.string().describe('Pagination cursor from a previous response').optional(),
@@ -110,7 +113,8 @@ export function registerContactPropertiesTools(server: McpServer, nuntly: Nuntly
     'retrieve-contact-property',
     {
       title: 'Retrieve Contact Property',
-      description: 'Retrieve one contact property.',
+      description:
+        'Retrieves a contact property with its name, its type, its description and the default value that new contacts get when they do not set it.',
       inputSchema: z
         .object({
           contactPropertyId: z.string().describe('The contactPropertyId'),
@@ -135,7 +139,8 @@ export function registerContactPropertiesTools(server: McpServer, nuntly: Nuntly
     'update-contact-property',
     {
       title: 'Update Contact Property',
-      description: 'Update a contact property.',
+      description:
+        'Changes the description or the default value of a contact property. Its name and its type are set when you create it and cannot change.',
       inputSchema: z
         .object({
           contactPropertyId: z.string().describe('The contactPropertyId'),

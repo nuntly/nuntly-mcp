@@ -10,7 +10,8 @@ export function registerSegmentMembershipsTools(server: McpServer, nuntly: Nuntl
     'add-contact-segment',
     {
       title: 'Add Contact Segment',
-      description: 'Add a contact to a segment. Idempotent.',
+      description:
+        'Adds a contact to a segment so the broadcasts sent to that segment reach it. Adding a contact that is already a member changes nothing.',
       inputSchema: z
         .object({
           contactId: z.string().describe('The contactId'),
@@ -37,7 +38,8 @@ export function registerSegmentMembershipsTools(server: McpServer, nuntly: Nuntl
     'list-contact-segments',
     {
       title: 'List Contact Segments',
-      description: "List a contact's segments.",
+      description:
+        'Lists every segment a contact belongs to, with the date it was added to each one, to see which segment broadcasts can reach the contact.',
       inputSchema: z
         .object({
           contactId: z.string().describe('The contactId'),
@@ -73,7 +75,8 @@ export function registerSegmentMembershipsTools(server: McpServer, nuntly: Nuntl
     'list-segment-members',
     {
       title: 'List Segment Members',
-      description: 'List the members of a segment.',
+      description:
+        'Lists the contacts in a segment, most recently added first. These are the contacts a broadcast sent to this segment will reach.',
       inputSchema: z
         .object({
           segmentId: z.string().describe('The segmentId'),
@@ -121,7 +124,8 @@ export function registerSegmentMembershipsTools(server: McpServer, nuntly: Nuntl
     'remove-contact-segment',
     {
       title: 'Remove Contact Segment',
-      description: 'Remove a contact from a segment.',
+      description:
+        'Removes a contact from a segment, so the broadcasts sent to that segment no longer reach it. The contact and the segment are both kept.',
       inputSchema: z
         .object({
           contactId: z.string().describe('The contactId'),
@@ -155,7 +159,8 @@ export function registerSegmentMembershipsTools(server: McpServer, nuntly: Nuntl
     'retrieve-contact-segment',
     {
       title: 'Retrieve Contact Segment',
-      description: 'Check if a contact is in a segment.',
+      description:
+        'Checks whether a contact belongs to a segment. Returns the date the contact was added, or a not found error when it is not a member.',
       inputSchema: z
         .object({
           contactId: z.string().describe('The contactId'),

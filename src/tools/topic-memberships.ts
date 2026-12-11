@@ -2,7 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CursorPageParams, Nuntly, SetContactTopicMembershipRequest } from '@nuntly/sdk';
 import { z } from 'zod';
 import { formatError, formatStructuredResult } from '../helpers.js';
-import { topicMembershipStateOutput } from '../schemas.js';
+import { topicMembershipStateInput, topicMembershipStateOutput } from '../schemas.js';
 
 export function registerTopicMembershipsTools(server: McpServer, nuntly: Nuntly): void {
   // GET /contacts/{contactId}/topics
@@ -10,7 +10,8 @@ export function registerTopicMembershipsTools(server: McpServer, nuntly: Nuntly)
     'list-contact-topics',
     {
       title: 'List Contact Topics',
-      description: "List a contact's subscription state per topic.",
+      description:
+        'Lists every topic of your organization with whether a contact is subscribed to it, so you can show or manage its email preferences.',
       inputSchema: z
         .object({
           contactId: z.string().describe('The contactId'),
@@ -52,7 +53,8 @@ export function registerTopicMembershipsTools(server: McpServer, nuntly: Nuntly)
     'list-topic-memberships',
     {
       title: 'List Topic Memberships',
-      description: "List a topic's explicit membership records only. A contact without one is subscribed by default.",
+      description:
+        'Lists the contacts with a subscription state set for a topic, subscribed or unsubscribed. Every other contact is subscribed to the topic by default.',
       inputSchema: z
         .object({
           topicId: z.string().describe('The topicId'),
@@ -102,12 +104,13 @@ export function registerTopicMembershipsTools(server: McpServer, nuntly: Nuntly)
     'update-contact-topic',
     {
       title: 'Update Contact Topic',
-      description: 'Subscribe or unsubscribe a contact from a topic.',
+      description:
+        'Subscribes a contact to a topic, or unsubscribes it. Broadcasts sent under a topic skip the contacts who unsubscribed from that topic.',
       inputSchema: z
         .object({
           contactId: z.string().describe('The contactId'),
           topicId: z.string().describe('The topicId'),
-          state: z.enum(['subscribed', 'unsubscribed']).describe('The subscribe/unsubscribe state.'),
+          state: topicMembershipStateInput().describe('The subscribe/unsubscribe state.'),
         })
         .strict(),
       outputSchema: z
