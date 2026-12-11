@@ -18,7 +18,7 @@ export function registerSegmentsTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: segmentResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -134,7 +134,7 @@ export function registerSegmentsTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: idResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

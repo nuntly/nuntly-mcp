@@ -39,6 +39,38 @@ async function callFailingTool(response: ErrorCase['response']) {
   return { isError: result.isError, text: content?.text ?? '' };
 }
 
+describe('a rate-limited tool call states the wait from retry-after', () => {
+  const rateLimited = (headers: Record<string, string>) => ({
+    status: 429,
+    headers: { 'x-request-id': 'req_429', ...headers },
+    body: { error: { status: 429, code: 'rate_limit_exceeded', title: 'Too many requests', details: 'Retry later.' } },
+  });
+  const API_ERROR_PARTS = ['HTTP 429', 'rate_limit_exceeded', '"Retry later."', 'req_429'];
+
+  it('states a wait of 1 second for retry-after 1', async () => {
+    const result = await callFailingTool(rateLimited({ 'retry-after': '1' }));
+
+    expect(result.isError).toBe(true);
+    for (const part of API_ERROR_PARTS) expect(result.text).toContain(part);
+    expect(result.text).toContain('Retry after 1 second');
+  });
+
+  it('rounds a sub-second wait up to 1 second and a fractional one to the next second', async () => {
+    expect((await callFailingTool(rateLimited({ 'retry-after': '0' }))).text).toContain('Retry after 1 second');
+    expect((await callFailingTool(rateLimited({ 'retry-after': '1.5' }))).text).toContain('Retry after 2 seconds');
+  });
+
+  it('states no wait without a retry-after header or with a malformed one', async () => {
+    for (const headers of [{}, { 'retry-after': 'soon' }]) {
+      const result = await callFailingTool(rateLimited(headers));
+
+      expect(result.isError).toBe(true);
+      for (const part of API_ERROR_PARTS) expect(result.text).toContain(part);
+      expect(result.text).not.toContain('Retry after');
+    }
+  });
+});
+
 describe('a failed tool call keeps the status, code, details and request id of the API error', () => {
   for (const c of vectors<{ cases: ErrorCase[] }>('errors.json').cases) {
     it(c.name, async () => {

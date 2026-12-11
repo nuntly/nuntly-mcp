@@ -35,7 +35,7 @@ export function registerApiKeysTools(server: McpServer, nuntly: Nuntly): void {
           status: apiKeyStatusOutput().describe('The status for the api key'),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -168,7 +168,7 @@ export function registerApiKeysTools(server: McpServer, nuntly: Nuntly): void {
           id: z.string().describe('The id of the api key'),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

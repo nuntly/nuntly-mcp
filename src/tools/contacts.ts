@@ -41,7 +41,7 @@ export function registerContactsTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: contactResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -155,7 +155,7 @@ export function registerContactsTools(server: McpServer, nuntly: Nuntly): void {
           expiresAt: z.string().describe('After this time the upload is refused.'),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -351,7 +351,7 @@ export function registerContactsTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: idResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

@@ -18,7 +18,7 @@ export function registerTopicsTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: topicResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -134,7 +134,7 @@ export function registerTopicsTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: idResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

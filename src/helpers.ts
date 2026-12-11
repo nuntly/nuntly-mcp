@@ -40,6 +40,7 @@ interface ApiErrorShape {
   code?: string;
   details?: unknown;
   requestId?: string | null;
+  retryAfter?: number | null;
 }
 
 function isApiErrorShape(e: unknown): e is ApiErrorShape {
@@ -54,5 +55,9 @@ export function formatError(error: unknown) {
   if (e.code && e.code !== 'unknown') parts.push(`code: ${e.code}`);
   if (e.details !== undefined) parts.push(`details: ${JSON.stringify(e.details)}`);
   if (e.requestId) parts.push(`(request: ${e.requestId})`);
+  if (e.status === 429 && typeof e.retryAfter === 'number') {
+    const seconds = Math.max(1, Math.ceil(e.retryAfter / 1000));
+    parts.push(`Retry after ${seconds} ${seconds === 1 ? 'second' : 'seconds'}.`);
+  }
   return { content: [{ type: 'text' as const, text: parts.join(' - ') }], isError: true };
 }

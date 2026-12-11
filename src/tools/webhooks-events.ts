@@ -116,7 +116,7 @@ export function registerWebhooksEventsTools(server: McpServer, nuntly: Nuntly): 
         })
         .strict(),
       outputSchema: z.object({}).passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

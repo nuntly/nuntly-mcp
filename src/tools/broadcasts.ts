@@ -38,7 +38,7 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
         })
         .strict(),
       outputSchema: broadcastResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -226,7 +226,7 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
           status: broadcastStatusOutput().describe('The lifecycle state of the broadcast.'),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: true },
     },
     async (args) => {
       try {
@@ -274,7 +274,7 @@ export function registerBroadcastsTools(server: McpServer, nuntly: Nuntly): void
         })
         .strict(),
       outputSchema: idResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

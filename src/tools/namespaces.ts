@@ -25,7 +25,7 @@ export function registerNamespacesTools(server: McpServer, nuntly: Nuntly): void
         })
         .strict(),
       outputSchema: namespaceResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -194,7 +194,7 @@ export function registerNamespacesTools(server: McpServer, nuntly: Nuntly): void
         })
         .strict(),
       outputSchema: idResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

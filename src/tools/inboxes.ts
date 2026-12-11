@@ -25,7 +25,7 @@ export function registerInboxesTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: inboxResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -151,7 +151,7 @@ export function registerInboxesTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: sendMessageResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: true },
     },
     async (args) => {
       try {
@@ -179,7 +179,7 @@ export function registerInboxesTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: idResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

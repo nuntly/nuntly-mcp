@@ -25,7 +25,7 @@ export function registerDomainsTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: domainRecordsResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -172,7 +172,7 @@ export function registerDomainsTools(server: McpServer, nuntly: Nuntly): void {
           clickTracking: z.boolean().describe('Emit an event for each time the recipient clicks a link in the email'),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
