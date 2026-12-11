@@ -403,7 +403,7 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
           ),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: true },
     },
     async (args) => {
       try {
@@ -511,7 +511,7 @@ export function registerEmailsTools(server: McpServer, nuntly: Nuntly): void {
           emails: z.array(z.object({ id: z.string().optional(), status: emailStatusOutput() }).passthrough()),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: true },
     },
     async (args) => {
       try {

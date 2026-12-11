@@ -121,7 +121,7 @@ export function registerTopicMembershipsTools(server: McpServer, nuntly: Nuntly)
           updatedAt: z.string().describe('Date at which the object was updated (ISO 8601 format)'),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

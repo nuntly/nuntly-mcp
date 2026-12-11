@@ -74,7 +74,7 @@ export function registerAgentsTools(server: McpServer, nuntly: Nuntly): void {
         })
         .strict(),
       outputSchema: agentMemoryOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

@@ -34,7 +34,7 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
         })
         .strict(),
       outputSchema: templateResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -78,7 +78,7 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
         })
         .strict(),
       outputSchema: templateVersionResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -216,7 +216,7 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
           templateVersionId: z.string().describe('The id of the version that was published.'),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -332,7 +332,7 @@ export function registerTemplatesTools(server: McpServer, nuntly: Nuntly): void 
         })
         .strict(),
       outputSchema: idResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

@@ -46,7 +46,7 @@ export function registerWebhooksTools(server: McpServer, nuntly: Nuntly): void {
           createdAt: z.string().describe('Date at which the object was created (ISO 8601 format)'),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
@@ -212,7 +212,7 @@ export function registerWebhooksTools(server: McpServer, nuntly: Nuntly): void {
           signingSecret: z.string().describe('The signing secret of the webhook.').optional(),
         })
         .passthrough(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {

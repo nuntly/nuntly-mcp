@@ -19,7 +19,7 @@ export function registerSegmentMembershipsTools(server: McpServer, nuntly: Nuntl
         })
         .strict(),
       outputSchema: contactSegmentMembershipResponseOutput(),
-      annotations: { openWorldHint: true },
+      annotations: { openWorldHint: true, destructiveHint: false },
     },
     async (args) => {
       try {
