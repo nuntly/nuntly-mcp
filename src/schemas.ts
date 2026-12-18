@@ -445,6 +445,17 @@ export const topicResponseOutput = () =>
       updatedAt: z.string().describe('Date at which the object was updated (ISO 8601 format)'),
     })
     .passthrough();
+export const variableDeclarationInput = () =>
+  z
+    .object({
+      name: z.string().describe('The variable name, case-sensitive.'),
+      type: z.enum(['string', 'number', 'boolean']).describe('The variable type.'),
+      default: z
+        .union([z.string(), z.number(), z.boolean()])
+        .describe('Used when a broadcast sets no value.')
+        .optional(),
+    })
+    .strict();
 export const webhookDisabledReasonOutput = () => z.enum(['manual', 'auto_consecutive_failures']).or(z.string());
 export const webhookEventTypeInput = () =>
   z.enum([

@@ -9,7 +9,7 @@ import { z } from 'zod/v4';
 import { inputMap } from '../src/helpers';
 import { MCP_VERSION, registerTools, SERVER_INSTRUCTIONS } from '../src/index';
 
-const TOOL_COUNT = 104;
+const TOOL_COUNT = 105;
 const key = { id: 'ak_1', shortToken: 'abc123', status: 'enabled', createdAt: '2026-10-21T00:00:00Z' };
 const page = { data: [key], nextCursor: null };
 
