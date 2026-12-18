@@ -100,7 +100,7 @@ Tools available:
 
 **Segments**: `create-segment`, `delete-segment`, `list-segments`, `retrieve-segment`, `update-segment`
 
-**Templates**: `create-template`, `create-template-version`, `delete-template`, `list-template-versions`, `list-templates`, `publish-template-version`, `retrieve-template`, `retrieve-template-version`, `retrieve-template-version-content`, `update-template`
+**Templates**: `create-template`, `create-template-version`, `delete-template`, `list-template-versions`, `list-templates`, `publish-template-version`, `render-template`, `retrieve-template`, `retrieve-template-version`, `retrieve-template-version-content`, `update-template`
 
 **Threads**: `list-inbox-threads`, `list-thread-messages`, `retrieve-thread`, `update-thread`
 

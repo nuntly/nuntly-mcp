@@ -3,15 +3,17 @@ import type {
   CreateTemplateVersionRequest,
   CursorPageParams,
   Nuntly,
+  RenderTemplateRequest,
   UpdateTemplateRequest,
 } from '@nuntly/sdk';
 import { z } from 'zod/v4';
-import { formatError, formatStructuredResult, type ToolServer } from '../helpers.js';
+import { formatError, formatStructuredResult, inputMap, type ToolServer } from '../helpers.js';
 import {
   contentOutcomeOutput,
   idResponseOutput,
   templateResponseOutput,
   templateVersionResponseOutput,
+  variableDeclarationInput,
 } from '../schemas.js';
 
 export function registerTemplatesTools(server: ToolServer, nuntly: Nuntly): void {
@@ -60,18 +62,7 @@ export function registerTemplatesTools(server: ToolServer, nuntly: Nuntly): void
           html: z.string(),
           text: z.string().describe('The plain-text body.').optional(),
           variables: z
-            .array(
-              z
-                .object({
-                  name: z.string().describe('The variable name, case-sensitive.'),
-                  type: z.enum(['string', 'number', 'boolean']).describe('The variable type.'),
-                  default: z
-                    .union([z.string(), z.number(), z.boolean()])
-                    .describe('Used when a broadcast sets no value.')
-                    .optional(),
-                })
-                .strict(),
-            )
+            .array(variableDeclarationInput())
             .describe('Variables the content may reference, at most 20. Immutable once created.')
             .optional(),
         })
@@ -222,6 +213,106 @@ export function registerTemplatesTools(server: ToolServer, nuntly: Nuntly): void
         const templateId = String(args.templateId);
         const versionId = String(args.versionId);
         const result = await nuntly.templates.versions.publish(templateId, versionId);
+        return formatStructuredResult(result);
+      } catch (error) {
+        return formatError(error);
+      }
+    },
+  );
+
+  // POST /templates/{templateId}/render
+  server.registerTool(
+    'render-template',
+    {
+      title: 'Render Template',
+      description:
+        'Renders content for a template with sample values, without storing it, and lists every refusal a version with that content would get. Use made-up sample values.',
+      inputSchema: z
+        .object({
+          templateId: z.string().describe('The templateId'),
+          subject: z.string(),
+          html: z.string(),
+          text: z.string().describe('The plain-text body.').optional(),
+          variables: z
+            .array(variableDeclarationInput())
+            .describe(
+              'Variables the content may reference. More than 20 are listed as refusals; more than 100 make the request malformed.',
+            )
+            .optional(),
+          sample: z
+            .object({
+              variables: inputMap(z.union([z.string(), z.number(), z.boolean()]).nullable()).optional(),
+              contact: inputMap(z.union([z.string(), z.number()]).nullable()).optional(),
+            })
+            .strict()
+            .describe('Made-up values to render the content with. Never stored.')
+            .optional(),
+        })
+        .strict(),
+      outputSchema: z
+        .object({
+          subject: z
+            .string()
+            .describe('The rendered subject. Absent when nothing was rendered or this part could not be rendered.')
+            .optional(),
+          html: z
+            .string()
+            .describe('The rendered HTML body. Absent when nothing was rendered or this part could not be rendered.')
+            .optional(),
+          text: z
+            .string()
+            .describe(
+              'The rendered plain-text body, present only when a text body was submitted. Absent when nothing was rendered or this part could not be rendered.',
+            )
+            .optional(),
+          refusals: z
+            .array(
+              z
+                .object({
+                  code: z
+                    .enum([
+                      'template_version_variable_limit_reached',
+                      'template_version_variable_name_invalid',
+                      'template_version_variable_duplicate',
+                      'template_version_variable_default_type_mismatch',
+                      'template_version_variable_default_too_large',
+                      'template_version_subject_empty',
+                      'template_version_html_empty',
+                      'template_version_placeholder_unsupported',
+                      'template_version_unsubscribe_placeholder_missing',
+                      'template_version_too_large',
+                      'template_version_too_many_properties',
+                      'template_version_undeclared_variable',
+                      'template_version_undefined_property',
+                      'template_version_rendered_too_large',
+                    ])
+                    .or(z.string())
+                    .describe('The refusal code.'),
+                  title: z.string().describe('A short, human-readable summary of the refusal.'),
+                  part: z
+                    .enum(['subject', 'html', 'text'])
+                    .or(z.string())
+                    .describe('The part of the content the refusal applies to.')
+                    .optional(),
+                  token: z.string().describe('The construct as written in the content.').optional(),
+                  name: z.string().describe('The variable or contact property name the refusal applies to.').optional(),
+                  limit: z.number().describe('The limit the content exceeds.').optional(),
+                })
+                .passthrough(),
+            )
+            .describe(
+              'Every refusal the content would get, in order, at most 100. Empty when the content passes every check.',
+            ),
+          refusalsTruncated: z.boolean().describe('True when the refusal list was cut at 100 entries.'),
+        })
+        .passthrough(),
+      annotations: { openWorldHint: true, readOnlyHint: true, idempotentHint: true },
+    },
+    async (args) => {
+      try {
+        const templateId = String(args.templateId);
+        const { templateId: _templateId, ...body } = args;
+        const result = await nuntly.templates.render(templateId, body as RenderTemplateRequest);
         return formatStructuredResult(result);
       } catch (error) {
         return formatError(error);
