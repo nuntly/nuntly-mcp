@@ -52,7 +52,7 @@ export function registerTemplatesTools(server: ToolServer, nuntly: Nuntly): void
     {
       title: 'Create Template Version',
       description:
-        'Writes new content for a template as a draft version: subject, HTML, optional text and the variables it uses. Publish it when it is ready.',
+        'Creates a draft version of a template from a subject, HTML, optional text and variables. Unchanged content returns the latest version instead.',
       inputSchema: z
         .object({
           templateId: z.string().describe('The templateId'),
